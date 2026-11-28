@@ -1,0 +1,13 @@
+id,nome,domicilios,populacao_estimada,escola,saude,religioso,faixa,dist_limite_km,direcao,azimute,verificar_campo
+C01,Colocação Seringal Arara,9,25,0,0,1,Dentro do projeto,0.0,NE,55,False
+C02,Vila Boa Vista do Jacundá,111,311,1,1,1,0–5 km,1.7,SO,245,False
+C03,Comunidade São Raimundo,64,179,1,1,1,0–5 km,4.0,O,290,False
+C04,Ramal do Cupuí,47,132,1,0,1,5–10 km,5.9,L,78,False
+C05,Comunidade Nossa Senhora de Nazaré,38,106,1,0,0,5–10 km,8.9,NO,318,False
+C06,Comunidade Bom Jesus do Tapiri,33,92,1,0,1,5–10 km,9.8,S,185,False
+C07,Núcleo sem nome (C07),14,39,0,0,1,5–10 km,9.9,O,268,True
+C08,Vila Nova Aliança,96,269,1,1,0,10–20 km,10.2,SE,114,False
+C09,Núcleo sem nome (C09),21,59,0,0,1,10–20 km,10.8,SE,154,True
+C10,Comunidade Santa Luzia,26,73,1,0,1,10–20 km,11.0,NE,42,False
+C11,Comunidade Igarapé Preto,18,50,0,0,1,10–20 km,14.7,N,347,False
+C12,Núcleo sem nome (C12),12,34,0,0,1,10–20 km,16.4,NE,60,True

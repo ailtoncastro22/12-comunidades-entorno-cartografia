@@ -1,0 +1,18 @@
+{
+"type": "FeatureCollection",
+"name": "localidades",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::4674" } },
+"features": [
+{ "type": "Feature", "properties": { "nome": "Comunidade São Raimundo" }, "geometry": { "type": "Point", "coordinates": [ -63.880962660128482, -9.445831407659362 ] } },
+{ "type": "Feature", "properties": { "nome": "Vila Boa Vista do Jacundá" }, "geometry": { "type": "Point", "coordinates": [ -63.866867916071094, -9.563868087864414 ] } },
+{ "type": "Feature", "properties": { "nome": "Comunidade Nossa Senhora de Nazaré" }, "geometry": { "type": "Point", "coordinates": [ -63.858740432447213, -9.359542535413745 ] } },
+{ "type": "Feature", "properties": { "nome": "Ramal do Cupuí" }, "geometry": { "type": "Point", "coordinates": [ -63.54457039414639, -9.462143300567694 ] } },
+{ "type": "Feature", "properties": { "nome": "Vila Nova Aliança" }, "geometry": { "type": "Point", "coordinates": [ -63.528794665534562, -9.594174325627678 ] } },
+{ "type": "Feature", "properties": { "nome": "Comunidade Santa Luzia" }, "geometry": { "type": "Point", "coordinates": [ -63.583377134567392, -9.335701755996324 ] } },
+{ "type": "Feature", "properties": { "nome": "Comunidade Bom Jesus do Tapiri" }, "geometry": { "type": "Point", "coordinates": [ -63.751574441948897, -9.686317756647334 ] } },
+{ "type": "Feature", "properties": { "nome": "Colocação Seringal Arara" }, "geometry": { "type": "Point", "coordinates": [ -63.699952775483247, -9.481009144655776 ] } },
+{ "type": "Feature", "properties": { "nome": "Comunidade Igarapé Preto" }, "geometry": { "type": "Point", "coordinates": [ -63.78248403268632, -9.283381359266546 ] } },
+{ "type": "Feature", "properties": { "nome": "Antigo Seringal Paxiúba" }, "geometry": { "type": "Point", "coordinates": [ -63.61933119986795, -9.3897294303138 ] } },
+{ "type": "Feature", "properties": { "nome": "Porto do Cedro" }, "geometry": { "type": "Point", "coordinates": [ -63.902292952809347, -9.633302320839698 ] } }
+]
+}
