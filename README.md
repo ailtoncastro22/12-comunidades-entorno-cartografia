@@ -4,7 +4,7 @@ Diagnóstico de **quem vive no entorno de 20 km** de um projeto florestal: os n�
 
 ![Comunidades no entorno](outputs/mapas/02_comunidades_entorno.png)
 
-## 🎯 Problema
+## 🎯 Desafio
 Projetos de carbono, licenciamento e estudos socioambientais precisam mapear as **comunidades afetadas** para planejar consulta (CLPI), engajamento e salvaguardas. Na prática:
 - a base oficial de endereços traz **pontos soltos**, não "comunidades";
 - os nomes vêm de **outra base** (localidades, levantamento de campo), que nem sempre coincide;
