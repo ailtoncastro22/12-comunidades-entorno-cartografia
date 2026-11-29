@@ -10,7 +10,7 @@ import geopandas as gpd
 import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyArrow, Patch, Rectangle
+from matplotlib.patches import Patch, Rectangle
 
 HALO = [pe.withStroke(linewidth=2.5, foreground="white")]
 FONTE_TITULO = {"fontsize": 15, "fontweight": "bold", "color": "#1b3a2b"}
@@ -68,10 +68,36 @@ def _escala(ax, x0, y0, largura_mapa):
     ax.text(x0 + 4 * passo + passo * 0.25, y0, "km", fontsize=7, va="bottom", zorder=9, path_effects=HALO)
 
 
-def _norte(ax, x, y, tamanho):
-    ax.add_patch(FancyArrow(x, y, 0, tamanho, width=tamanho * 0.18, head_width=tamanho * 0.45, head_length=tamanho * 0.45,
-                            length_includes_head=True, color="black", zorder=9))
-    ax.text(x, y + tamanho * 1.12, "N", ha="center", fontsize=12, fontweight="bold", zorder=9, path_effects=HALO)
+def _norte(fig, x, y, tamanho=0.1):
+    """Rosa dos ventos de 8 pontas com as pontas cardeais em duas cores. (x, y) e tamanho em fração da figura."""
+    import math
+
+    from matplotlib.patches import Circle, Polygon
+
+    tinta = FONTE_TITULO["color"]
+    larg = tamanho * fig.get_figheight() / fig.get_figwidth()
+    rosa = fig.add_axes([x - larg / 2, y - tamanho / 2, larg, tamanho], zorder=12)
+    rosa.set_xlim(-1.45, 1.45)
+    rosa.set_ylim(-1.45, 1.6)
+    rosa.set_aspect("equal")
+    rosa.set_axis_off()
+    rosa.add_patch(Circle((0, 0), 1.18, facecolor="white", edgecolor="none", alpha=0.85))
+    rosa.add_patch(Circle((0, 0), 0.62, fill=False, edgecolor=tinta, linewidth=0.6))
+
+    def ponta(angulo, comp, base):
+        a = math.radians(angulo)
+        topo = (comp * math.sin(a), comp * math.cos(a))
+        esq = (base * math.sin(a - math.pi / 2), base * math.cos(a - math.pi / 2))
+        dir_ = (base * math.sin(a + math.pi / 2), base * math.cos(a + math.pi / 2))
+        rosa.add_patch(Polygon([(0, 0), esq, topo], facecolor=tinta, edgecolor=tinta, linewidth=0.5))
+        rosa.add_patch(Polygon([(0, 0), dir_, topo], facecolor="white", edgecolor=tinta, linewidth=0.5))
+
+    for ang in [45, 135, 225, 315]:
+        ponta(ang, 0.72, 0.13)
+    for ang in [90, 180, 270]:
+        ponta(ang, 1.05, 0.2)
+    ponta(0, 1.2, 0.22)
+    rosa.text(0, 1.28, "N", ha="center", va="bottom", fontsize=11, fontweight="bold", color=tinta, path_effects=HALO)
 
 
 def _ajustar_extensao(xmin, ymin, xmax, ymax, razao):
@@ -115,7 +141,7 @@ def mapa(titulo, subtitulo, camadas, extensao, localizacao, destaque, crs_nome, 
 
     largura = xmax - xmin
     _escala(ax, xmin + largura * 0.04, ymin + largura * 0.035, largura)
-    _norte(ax, xmin + largura * 0.06, ymax - largura * 0.12, largura * 0.05)
+    _norte(fig, pos.x0 + 0.05, pos.y1 - 0.075)
 
     # painel lateral
     fig.text(0.73, 0.925, titulo, va="top", **FONTE_TITULO)
