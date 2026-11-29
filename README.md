@@ -1,5 +1,7 @@
 # 🏘️ Comunidades no Entorno + Série de Mapas Padronizada
 
+🇧🇷 Português · [🇺🇸 English](README.en.md)
+
 Diagnóstico de **quem vive no entorno de 20 km** de um projeto florestal: os núcleos de domicílios são identificados automaticamente a partir de pontos de endereço (estilo CNEFE/IBGE), nomeados, medidos e classificados por distância e direção. Na sequência, uma **série de mapas com layout cartográfico padronizado** é gerada por código: grade UTM, escala, norte, legenda, mapa de localização e quadro de informações, tudo num caderno PDF.
 
 ![Comunidades no entorno](outputs/mapas/02_comunidades_entorno.png)
